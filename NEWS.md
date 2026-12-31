@@ -1,5 +1,7 @@
 # Version 1.4-4 (development)
 
+* correct the analytical standard error of `lambda` in `GMerrorsar()`, which was too large by a factor that grew with the number of neighbours
+
 * slacken `update_bname` argument tests to adapt for `splm::spml`
 
 * fix failing `dont_run` examples

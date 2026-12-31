@@ -179,14 +179,14 @@ GMerrorsar <- function(#W, y, X,
           J <- (1/n)*J
 
           J1 <- J %*% matrix(c(1, 2*lambda), ncol=1)
-          A2N <- crossprod(W)
-          A1N <- KP04c*(A2N - KP04a*as_dsCMatrix_I(n))
+          A2N <- W
+          A1N <- KP04c*(crossprod(W) - KP04a*as_dsCMatrix_I(n))
           A1NA1Np <- A1N+t(A1N)
           A2NA2Np <- A2N+t(A2N)
 
           trA1A1 <- sum(colSums(t(A1NA1Np)*A1NA1Np))
-          trA1A2 <- sum(colSums(crossprod(A2NA2Np, A1NA1Np)))
-          trA2A2 <- sum(colSums(crossprod(A2NA2Np, A2NA2Np)))
+          trA1A2 <- sum(colSums(A2NA2Np*A1NA1Np))
+          trA2A2 <- sum(colSums(A2NA2Np*A2NA2Np))
           sigh <- s2*s2
 
           phihat <- matrix(0.0, ncol=2, nrow=2)
